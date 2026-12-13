@@ -11,7 +11,8 @@ const BASE = `http://127.0.0.1:${PORT}`;
 const SB = 'https://demo-project.supabase.co';
 const KEY = 'sb_publishable_test_key_123';
 const OUT = path.join(__dirname, 'output');
-const DEFAULT = JSON.parse(fs.readFileSync(path.join(ROOT, 'content/default.json'), 'utf8'));
+const FIXTURE = path.join(__dirname, 'fixtures/content.json');
+const DEFAULT = JSON.parse(fs.readFileSync(FIXTURE, 'utf8'));
 
 const SB_CONFIG = `window.SITE_CONFIG = { supabaseUrl: '${SB}', supabaseKey: '${KEY}', bucket: 'media', timeoutMs: 5000, github: {} };`;
 
@@ -126,6 +127,8 @@ async function newPage(browser, opts = {}) {
   const mock = mockSupabase(opts);
   if (opts.config !== 'real') {
     await context.route(/\/config\.js(\?|$)/, (route) => route.fulfill({ contentType: 'text/javascript', body: opts.config || SB_CONFIG }));
+    await context.route(/\/content\/default\.json(\?|$)/, (route) => route.fulfill({ json: DEFAULT }));
+    await context.route(/\/content\/snapshot\.json(\?|$)/, (route) => route.fulfill({ json: null }));
   }
   await context.route(SB + '/**', mock.handler);
   if (opts.offline) {
@@ -209,7 +212,7 @@ test('Сайт берёт содержимое из базы, ключ толь�
 });
 
 test('В текстах нет длинных тире', async (b) => {
-  const raw = fs.readFileSync(path.join(ROOT, 'content/default.json'), 'utf8');
+  const raw = fs.readFileSync(FIXTURE, 'utf8');
   assert(!/[—–]/.test(raw), 'тире в default.json');
   const { page, context } = await newPage(b);
   await openSite(page);

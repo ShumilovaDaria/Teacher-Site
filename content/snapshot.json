@@ -1,1 +1,1078 @@
-null
+{
+  "seo": {
+    "title": "Шумилова Дарья Александровна, учитель начальных классов",
+    "ogImage": {
+      "src": "assets/img/profile/darya.jpg",
+      "frame": {
+        "x": 50,
+        "y": 50,
+        "z": 1
+      }
+    },
+    "description": "Персональный сайт учителя начальных классов Шумиловой Дарьи Александровны: обо мне, опыт работы, достижения, фотографии занятий, материалы для учеников и родителей, контакты."
+  },
+  "hero": {
+    "bg": "cream",
+    "name": "Шумилова Дарья Александровна",
+    "role": "Учитель начальных классов, Санкт-Петербург",
+    "text": "Готовлю дошкольников к школе, провожу уроки и внеклассные занятия в начальных классах. Хочу, чтобы каждый ребёнок приходил в класс с радостью.",
+    "cards": [
+      {
+        "bg": "#caedff",
+        "id": "card-1",
+        "text": "Более 40 учеников занимались со мной в группах по подготовки к школе за год",
+        "title": "Мои ученики "
+      },
+      {
+        "bg": "#ffeafe",
+        "id": "card-2",
+        "text": "Всероссийского педагогического конкурса, работа опубликована",
+        "title": "Диплом I степени"
+      },
+      {
+        "bg": "#e2eaff",
+        "id": "card-3",
+        "text": "Вожатая: игры, отрядные дела, творческие конкурсы",
+        "title": "Лагерные смены "
+      }
+    ],
+    "photo": {
+      "src": "assets/snapshot/00d821408987d1ab949b84fbaf9618384ede3c8f95aba69645078b8d956ea6cc.jpg",
+      "frame": {
+        "x": 55.7,
+        "y": 41.4,
+        "z": 1
+      }
+    },
+    "kicker": "Персональный сайт учителя начальных классов",
+    "buttons": [
+      {
+        "id": "btn-contacts",
+        "href": "#contacts",
+        "label": "Связаться со мной"
+      }
+    ],
+    "epigraph": "Дети должны жить в мире красоты, игры, сказки, музыки, рисунка, фантазии, творчества",
+    "photoAlt": "Дарья Александровна Шумилова",
+    "ringColor": "#e9d2aa",
+    "epigraphBg": "",
+    "epigraphAuthor": "В. А. Сухомлинский"
+  },
+  "theme": {
+    "dot": "#0023bb",
+    "hbar": "#1c2a4f",
+    "meta": "#0023bb",
+    "epibar": "#1c2a4f",
+    "kicker": "#0023bb",
+    "epiauthor": "#0023bb"
+  },
+  "version": 1,
+  "sections": [
+    {
+      "bg": "cream",
+      "id": "about",
+      "goal": "Моя цель: чтобы каждый ребёнок приходил в класс с радостью и уходил с чувством, что у него получилось.",
+      "text": "Здравствуйте! Меня зовут Дарья Александровна, я учитель начальных классов.\n\nЯ окончила Петербургский педагогический колледж имени Н.А Некрасова. \nНачальную школу я считаю самым важным этапом: в эти годы ребёнок учится учиться, верить в себя и любить знания. Я придерживаюсь системно-деятельностного подхода - ребёнок не получает готовые ответы, а сам открывает знание, а я помогаю ему на этом пути.\n\nЯ участница и победительница профессиональных педагогических конкурсов, фестивалей и форумов, включая всероссийские. Мои разработки опубликованы во всероссийском сетевом издании, а внеурочное занятие получило высокую оценку жюри.\n\nРаботаю с детьми с 2025 года: готовлю детей к школе, провожу уроки и внеклассные мероприятия, работала вожатой в детских лагерях. Спорт, научил меня ставить цели и доводить начатое до конца. Эти качества я стараюсь передать и своим ученикам.",
+      "type": "about",
+      "photo": {
+        "src": "",
+        "frame": {
+          "x": 50,
+          "y": 50,
+          "z": 1
+        }
+      },
+      "title": "Обо мне",
+      "goalBg": "#fed6ff",
+      "menuLabel": "Обо мне"
+    },
+    {
+      "bg": "#a3c4e2",
+      "id": "education",
+      "type": "education",
+      "items": [
+        {
+          "id": "edu-nekrasov",
+          "text": "Специальность: 44.02.02 «Преподавание в начальных классах»\nКвалификация: учитель начальных классов",
+          "place": "Санкт-Петербург",
+          "title": "Петербургский педагогический колледж имени Н.А Некрасова",
+          "period": "с 2024-2027 "
+        }
+      ],
+      "title": "Образование",
+      "menuLabel": "Образование"
+    },
+    {
+      "bg": "cream",
+      "id": "experience",
+      "type": "experience",
+      "items": [
+        {
+          "id": "exp-center",
+          "org": "Детский развивающий центр",
+          "role": "Педагог по подготовке к школе",
+          "period": "с 2025 года по настоящее время",
+          "points": "Провожу занятия для детей от 3 до 7 лет; за год занималась более чем с 40 воспитанниками.\nРазвиваю речь, внимание, память и логическое мышление, учу основам чтения, счёта и письма.\nГотовлю руку к письму, развиваю мелкую моторику и умение работать по инструкции взрослого.\nУчу детей слушать педагога и работать в группе.\nСтрою занятия в игровой форме с учётом возраста и особенностей каждого ребёнка.\nРегулярно общаюсь с родителями: рассказываю об успехах, даю рекомендации для занятий дома."
+        },
+        {
+          "id": "exp-school",
+          "org": "",
+          "role": "Педагогическая практика в начальной школе",
+          "period": "с 2024 года по настоящее время",
+          "points": "Проводила многочисленное количество уроков и внеклассных мероприятий, классных часов в начальных классах."
+        },
+        {
+          "id": "exp-alye-parusa",
+          "org": "ГОЛ «Алые паруса»",
+          "role": "Вожатая",
+          "period": "с 23.03 по 28.03.2025",
+          "points": "Весенняя смена: игровые и развивающие мероприятия.\nПолучила положительный отзыв по итогам смены."
+        },
+        {
+          "id": "exp-zerkalny",
+          "org": "ДОЛ «Зеркальный»",
+          "role": "Вожатая",
+          "period": "с 04.10 по 14.10.2025",
+          "points": "Игры, тематические мероприятия, вечерние огоньки.\nБезопасность и дисциплина в отряде."
+        },
+        {
+          "id": "exp-svetlyachki",
+          "org": "Детский лагерь «Светлячки»",
+          "role": "Вожатая",
+          "period": "с 28.05 по 19.06.2026",
+          "points": "Вела отряд: отрядные дела, игры, творческие конкурсы, общелагерные мероприятия.\nОтвечала за безопасность и режим дня, сплачивала отряд и помогала решать конфликты."
+        }
+      ],
+      "title": "Опыт работы",
+      "menuLabel": "Опыт"
+    },
+    {
+      "bg": "#e9d4c4",
+      "id": "courses",
+      "text": "Профессионально расту постоянно: участвую в педагогических фестивалях, форумах и чемпионатах, обмениваюсь опытом с коллегами и разрабатываю собственные занятия. \nСведения о курсах повышения квалификации будут добавлены по мере их прохождения.",
+      "type": "courses",
+      "items": [],
+      "title": "Повышение квалификации",
+      "menuLabel": "Квалификация"
+    },
+    {
+      "bg": "cream",
+      "id": "achievements",
+      "text": "",
+      "type": "achievements",
+      "items": [
+        {
+          "id": "ach-fond21",
+          "org": "Фонд образовательной и научной деятельности 21 века",
+          "text": "V Всероссийский педагогический конкурс «Современное воспитание подрастающего поколения». Работа «Мозаика наших семей: семья как малая Родина, Россия как большая семья» опубликована во всероссийском сетевом издании.",
+          "links": [
+            {
+              "id": "link-fond21-publication",
+              "href": "https://fond21veka.ru/publication/18/35/634904/",
+              "label": "Публикация работы"
+            }
+          ],
+          "scans": [
+            {
+              "id": "m-mw8587ujnldka",
+              "src": "assets/snapshot/29d9acaedc9d8fc5c81d59e7b2f238dbdcdff808b28ec8b01c1243fcb65030c8.jpg",
+              "type": "photo",
+              "frame": {
+                "x": 45.5,
+                "y": 33.3,
+                "z": 1
+              },
+              "caption": ""
+            }
+          ],
+          "title": "Диплом победителя I степени",
+          "category": "Профессиональные"
+        },
+        {
+          "id": "ach-festival",
+          "org": "ИМЦ Московского района СПб и лицей № 373 «Экономический лицей»",
+          "text": "Участница Открытого фестиваля «Урок как территория творчества: молодость и опыт», номинация «Внеурочное занятие / воспитательное мероприятие молодого учителя». Занятие получило высокую оценку комиссии.",
+          "links": [],
+          "scans": [
+            {
+              "id": "scan-festival",
+              "src": "assets/img/achievements/festival-certificate.jpg",
+              "frame": {
+                "x": 50,
+                "y": 40,
+                "z": 1
+              }
+            },
+            {
+              "id": "scan-festival-review",
+              "src": "assets/img/achievements/festival-review.jpg",
+              "frame": {
+                "x": 50,
+                "y": 10,
+                "z": 1
+              }
+            },
+            {
+              "id": "m-mw7s7d6dlz65g",
+              "src": "assets/snapshot/95286a44d8718fda50ea7f1edc9ab21cf111b1e2ce1b10c153f3ddca1f552fa4.jpg",
+              "type": "photo",
+              "frame": {
+                "x": 47.5,
+                "y": 46.5,
+                "z": 1
+              },
+              "caption": ""
+            }
+          ],
+          "title": "Фестиваль педагогического мастерства",
+          "category": "Профессиональные"
+        },
+        {
+          "id": "ach-professionaly",
+          "org": "",
+          "text": "Участие в дискуссии о региональных подходах к раннему естественнонаучному и технологическому образованию.",
+          "links": [],
+          "scans": [
+            {
+              "id": "m-mw7s6208s0yk0",
+              "src": "assets/snapshot/13f5fd4e3226d02b7d9a7c1955c744b43c7763872e3bf0d335b7817662c09ae0.jpg",
+              "type": "photo",
+              "frame": {
+                "x": 29.2,
+                "y": 41.5,
+                "z": 1
+              },
+              "caption": ""
+            },
+            {
+              "id": "m-mw7s63hdkv321",
+              "src": "assets/snapshot/2c9328fc08ee2a6ad6a09e3ac8bcc1526ee27c428c7d6f9032ea4fc825858ee5.jpg",
+              "type": "photo",
+              "frame": {
+                "x": 51.8,
+                "y": 46.5,
+                "z": 1
+              },
+              "caption": ""
+            },
+            {
+              "id": "m-mw7s64oiwbnab",
+              "src": "assets/snapshot/a559138eccb3a7b7667d653624e2797c5bb5a3b22451f739be60788ddb3b1c32.jpg",
+              "type": "photo",
+              "frame": {
+                "x": 50,
+                "y": 50,
+                "z": 1
+              },
+              "caption": ""
+            }
+          ],
+          "title": "Дискуссия в рамках финала чемпионата «Профессионалы»",
+          "category": "Профессиональные"
+        },
+        {
+          "id": "ach-forum",
+          "org": "Национальный центр исторической памяти при Президенте РФ",
+          "text": "Приглашённая участница сессии «Творческое измерение исторической памяти» в Мариинском дворце, Санкт-Петербург.",
+          "links": [],
+          "scans": [
+            {
+              "id": "m-mw7s94lusmwiy",
+              "src": "assets/snapshot/118f7c1fdc6025a3c41050dea188a2ff3a302829722e01567e47e0878c454fb7.jpg",
+              "type": "photo",
+              "frame": {
+                "x": 49.6,
+                "y": 51.5,
+                "z": 1
+              },
+              "caption": ""
+            },
+            {
+              "id": "m-mw7s95fhtsuwz",
+              "src": "assets/snapshot/38b473c692ccd9ddf1b422b8a8e5b98f42c221672445ddcb64c573832ede9773.jpg",
+              "type": "photo",
+              "frame": {
+                "x": 51.8,
+                "y": 56.4,
+                "z": 1
+              },
+              "caption": ""
+            }
+          ],
+          "title": "XI Международный форум объединённых культур",
+          "category": "Профессиональные"
+        },
+        {
+          "id": "ach-kms",
+          "org": "",
+          "text": "Выполнила норматив КМС в 13 лет и была отобрана в училище олимпийского резерва Нижегородской области. Спорт научил меня ставить цели и доводить начатое до конца.",
+          "links": [],
+          "scans": [],
+          "title": "Кандидат в мастера спорта по художественной гимнастике",
+          "category": "Спортивные"
+        },
+        {
+          "id": "ach-gto",
+          "org": "ВФСК «Готов к труду и обороне», VII ступень",
+          "text": "",
+          "links": [
+            {
+              "id": "lnk-mw7sdww13o9x8",
+              "href": "https://www.gto.ru/upload/iblock/4a2/qq675est6mg6atkctlrwcepcdsuqt1h0.pdf",
+              "label": "Приказ "
+            }
+          ],
+          "scans": [
+            {
+              "id": "m-mwizr1t8za51c",
+              "src": "assets/snapshot/dd7b24d524aadc1b9cef241020a031c654585d4ce78cb8a00fe598cf11014705.jpg",
+              "type": "photo",
+              "frame": {
+                "x": 48,
+                "y": 57,
+                "z": 1.05
+              },
+              "caption": ""
+            },
+            {
+              "id": "m-mw7sdoaq9r343",
+              "src": "assets/snapshot/3b61f0ecd6b09280bb34a9ce0ffc3dfe08962f4c641bc60d8a1d48b5464c19a9.jpg",
+              "type": "photo",
+              "frame": {
+                "x": 50,
+                "y": 50,
+                "z": 1
+              },
+              "caption": ""
+            }
+          ],
+          "title": "Золотой знак отличия ГТО",
+          "category": "Спортивные"
+        },
+        {
+          "id": "ach-skakalka",
+          "org": "Спортивные соревнования Некрасовского педагогического колледжа",
+          "text": "Грамота за рекорд параллели: 146 прыжков.",
+          "links": [],
+          "scans": [
+            {
+              "id": "scan-skakalka",
+              "src": "assets/img/achievements/skakalka-gramota.jpg",
+              "frame": {
+                "x": 37.8,
+                "y": 16.7,
+                "z": 1
+              }
+            },
+            {
+              "id": "m-mw7ts4bxo23z4",
+              "src": "assets/snapshot/6affa79ecf9688c0a9c9ed6cfe500a7cbfb19d533fe3c8885c8e0cc0d559f424.jpg",
+              "type": "photo",
+              "frame": {
+                "x": 50.2,
+                "y": 12.2,
+                "z": 1
+              },
+              "caption": ""
+            }
+          ],
+          "title": "Рекордсменка параллели по прыжкам через скакалку",
+          "category": "Спортивные"
+        }
+      ],
+      "title": "Достижения",
+      "menuLabel": "Достижения",
+      "categories": "Профессиональные\nСпортивные"
+    },
+    {
+      "bg": "#fff1fb",
+      "id": "photos",
+      "note": "",
+      "text": "",
+      "type": "gallery",
+      "title": "Фотографии",
+      "albums": [
+        {
+          "id": "album-podgotovka",
+          "text": "Занятия с будущими первоклассниками: играем, считаем, развиваем речь и готовим руку к письму.",
+          "items": [
+            {
+              "id": "m-mwdx976u1xsnk",
+              "src": "assets/snapshot/b1790dfb62db7afa686d8c8c00a4f456dcc50a523feb7eb3cf2c66a0c41b9ea4.jpg",
+              "type": "photo",
+              "frame": {
+                "x": 50,
+                "y": 50,
+                "z": 1
+              },
+              "caption": "Рекомендательное письмо от директора ❤️"
+            },
+            {
+              "id": "pod-video-09",
+              "end": "",
+              "src": "assets/media/podgotovka/video-09.mp4",
+              "type": "video",
+              "frame": {
+                "x": 50,
+                "y": 50,
+                "z": 1
+              },
+              "start": "",
+              "poster": "assets/snapshot/3102bb1cbac0433b14c270fb9c5262d1a2ea25252f2c8416ffd3434346bec7f0.jpg",
+              "caption": "Результаты моих учеников ❤️",
+              "posterTime": 2.2
+            },
+            {
+              "id": "pod-video-02",
+              "end": "",
+              "src": "assets/media/podgotovka/video-02.mp4",
+              "type": "video",
+              "frame": {
+                "x": 37.9,
+                "y": 50.7,
+                "z": 1
+              },
+              "start": "",
+              "poster": "assets/snapshot/c5eba196797f9d58431fd83f414f7264335a6bd70335615e33bde398505ed007.jpg",
+              "caption": "Изучении звука [и] и буквы И. Даём характеристику звуку. ",
+              "posterTime": 9.2
+            },
+            {
+              "id": "pod-photo-03",
+              "src": "assets/media/podgotovka/photo-03.jpg",
+              "type": "photo",
+              "frame": {
+                "x": 50,
+                "y": 50,
+                "z": 1
+              },
+              "caption": "Оформляем состав чисел в домиках 🧮"
+            },
+            {
+              "id": "pod-photo-02",
+              "src": "assets/media/podgotovka/photo-02.jpg",
+              "type": "photo",
+              "frame": {
+                "x": 50,
+                "y": 50,
+                "z": 1
+              },
+              "caption": "Повторяем состав чисел 🧮"
+            },
+            {
+              "id": "pod-photo-01",
+              "src": "assets/media/podgotovka/photo-01.jpg",
+              "type": "photo",
+              "frame": {
+                "x": 50,
+                "y": 50,
+                "z": 1
+              },
+              "caption": "Готовим руку к письму ✍🏻"
+            },
+            {
+              "id": "pod-video-06",
+              "src": "assets/media/podgotovka/video-06.mp4",
+              "type": "video",
+              "frame": {
+                "x": 50,
+                "y": 50,
+                "z": 1
+              },
+              "poster": "assets/media/podgotovka/video-06.jpg",
+              "caption": "Подготовка руки к письму и  изучение цифры «3». 🔢 ✍🏻"
+            },
+            {
+              "id": "pod-video-07",
+              "src": "assets/media/podgotovka/video-07.mp4",
+              "type": "video",
+              "frame": {
+                "x": 50,
+                "y": 50,
+                "z": 1
+              },
+              "poster": "assets/media/podgotovka/video-07.jpg",
+              "caption": "Подготовка руки к письму, написание графических элементов младшей группы ✍🏻"
+            },
+            {
+              "id": "pod-video-04",
+              "src": "assets/media/podgotovka/video-04.mp4",
+              "type": "video",
+              "frame": {
+                "x": 50,
+                "y": 50,
+                "z": 1
+              },
+              "poster": "assets/media/podgotovka/video-04.jpg",
+              "caption": "Ребёнок с диагнозами: F81.1 и F83.\nРезультаты за 2 месяца обучения. "
+            },
+            {
+              "id": "pod-video-01",
+              "end": "",
+              "src": "assets/media/podgotovka/video-01.mp4",
+              "type": "video",
+              "frame": {
+                "x": 58,
+                "y": 50,
+                "z": 1
+              },
+              "start": "",
+              "poster": "assets/snapshot/a8436bb97765760ecc633a5faa0ec596c92b17a9e4b603f4708c7d75aba48079.jpg",
+              "caption": "Первое знакомство с ножницами ✂️",
+              "posterTime": 4.3
+            },
+            {
+              "id": "pod-photo-04",
+              "src": "assets/media/podgotovka/photo-04.jpg",
+              "type": "photo",
+              "frame": {
+                "x": 50,
+                "y": 50,
+                "z": 1
+              },
+              "caption": "Артикуляционная гимнастика 😁"
+            },
+            {
+              "id": "pod-video-05",
+              "end": "",
+              "src": "assets/media/podgotovka/video-05.mp4",
+              "type": "video",
+              "frame": {
+                "x": 50,
+                "y": 50,
+                "z": 1
+              },
+              "start": "",
+              "poster": "assets/snapshot/96f9e6a86d3b1cd47d83c074fa237242c1e0460858bff2e754c6cb3d593a57cd.jpg",
+              "caption": "Нейрогимнастика ✋🏻",
+              "posterTime": 0.6
+            },
+            {
+              "id": "pod-video-03",
+              "end": "",
+              "src": "assets/media/podgotovka/video-03.mp4",
+              "type": "video",
+              "frame": {
+                "x": 50,
+                "y": 50,
+                "z": 1
+              },
+              "start": "",
+              "poster": "assets/snapshot/f8bb365a961a4a3ccb9e1e08caa53b7640b32d27e2bf2278cd11175c5072f7a1.jpg",
+              "caption": "Повторяем времена года ❄️🌷☀️🍁",
+              "posterTime": 24.3
+            },
+            {
+              "id": "pod-video-08",
+              "end": "",
+              "src": "assets/media/podgotovka/video-08.mp4",
+              "type": "video",
+              "frame": {
+                "x": 58,
+                "y": 50,
+                "z": 1
+              },
+              "start": "",
+              "poster": "assets/snapshot/07a00f7652fa7beaed8ecede3a387e4812cdb90378784e2f3e292deefc03f9be.jpg",
+              "caption": "Изучение стихотворения по иллюстрациям 🖼️ 📖",
+              "posterTime": 22.3
+            }
+          ],
+          "title": "Подготовка к школе"
+        },
+        {
+          "id": "album-uroki",
+          "text": "Фрагменты уроков в начальной школе: работа в парах и группах, наглядные материалы, творческие задания.",
+          "items": [
+            {
+              "id": "m-mw7wleihn1dnz",
+              "src": "assets/snapshot/a492161adaedc9aa1bd0215a88f90f84570d8138cfa5a00fc6bc9e8f011e3335.jpg",
+              "type": "photo",
+              "frame": {
+                "x": 50,
+                "y": 50,
+                "z": 1
+              },
+              "caption": "Проведение урока обучения грамоте, 1 класс"
+            },
+            {
+              "id": "m-mw7vyeyjysf6t",
+              "src": "assets/snapshot/e2f2f71930656bbad1a9312529adcf0478376e90acc88d43aa608758f4ad9a34.jpg",
+              "type": "photo",
+              "frame": {
+                "x": 50,
+                "y": 50,
+                "z": 1
+              },
+              "caption": "Проведение внеурочного занятия, 1 класс"
+            },
+            {
+              "id": "m-mw7wlgi73doys",
+              "src": "assets/snapshot/b2321fd3172698dc7c6d3fe7957cdd6513b7ef4137718b810ab44fbff1fba4a5.jpg",
+              "type": "photo",
+              "frame": {
+                "x": 50,
+                "y": 50,
+                "z": 1
+              },
+              "caption": "Проведение урока обучения грамоте, 1 класс"
+            },
+            {
+              "id": "m-mw7w1mp6s37va",
+              "src": "assets/snapshot/801e1912a2b1f8b22f5e629fb4655826e7c2e130f59a3255689bf39be9f97afd.jpg",
+              "type": "photo",
+              "frame": {
+                "x": 50,
+                "y": 50,
+                "z": 1
+              },
+              "caption": "Проведение урока русского языка, 2 класс"
+            },
+            {
+              "id": "m-mw7vydhqh9gpp",
+              "src": "assets/snapshot/cb24477cb1b11fa82cdad20e6f5291ee8ffa6f4e4f487611abda429a34b3e47f.jpg",
+              "type": "photo",
+              "frame": {
+                "x": 50,
+                "y": 50,
+                "z": 1
+              },
+              "caption": "Проведение классного часа, 3 класс \n"
+            },
+            {
+              "id": "m-mw7w1vcibo7z8",
+              "src": "assets/snapshot/3b15bc89ed378652f4ea378a3d5f4530de30a775e1e1b408274750c622d6fd67.jpg",
+              "type": "photo",
+              "frame": {
+                "x": 50,
+                "y": 50,
+                "z": 1
+              },
+              "caption": "Проведение классного часа, 3 класс"
+            },
+            {
+              "id": "m-mw7w1tb9qj0gs",
+              "src": "assets/snapshot/a9a1ecbc5a740d7ff96bbfe4f6f1a1e29ce7153fe93d9b198602b6bd40a2f71e.jpg",
+              "type": "photo",
+              "frame": {
+                "x": 50,
+                "y": 50,
+                "z": 1
+              },
+              "caption": "Проведение классного часа, 3 класс"
+            },
+            {
+              "id": "m-mw7w1ykdhjzty",
+              "src": "assets/snapshot/391204e3b4b80c4421e4b688a2fbd7079a669550040f7b5f22397d9bea519cc7.jpg",
+              "type": "photo",
+              "frame": {
+                "x": 50,
+                "y": 50,
+                "z": 1
+              },
+              "caption": "Проведение классного часа, 3 класс"
+            },
+            {
+              "id": "m-mw7wllcyj3g1y",
+              "src": "assets/snapshot/e45b42009d1b2a53002c43ef7174357800f0fd00668c9f8095231cc63f73e743.jpg",
+              "type": "photo",
+              "frame": {
+                "x": 50,
+                "y": 50,
+                "z": 1
+              },
+              "caption": "Проведение классного часа, 3 класс "
+            },
+            {
+              "id": "m-mw7wlcxu5fklp",
+              "src": "assets/snapshot/f49e779abc94201396aad3f3a27649dc7e3b3614f39627ecc143da8944f9ec47.jpg",
+              "type": "photo",
+              "frame": {
+                "x": 50,
+                "y": 50,
+                "z": 1
+              },
+              "caption": "Проведение урока русского языка, 4 класс"
+            },
+            {
+              "id": "m-mw7w1p14q6gnl",
+              "src": "assets/snapshot/e73ed32ba630ced41169fbb3c0a4f7d0e72119c70a97a8731280edee10d8feec.jpg",
+              "type": "photo",
+              "frame": {
+                "x": 50,
+                "y": 50,
+                "z": 1
+              },
+              "caption": "Проведение урока окружающего мира, 4 класс"
+            },
+            {
+              "id": "m-mw7w1q83kw57e",
+              "src": "assets/snapshot/91a97b59d3060abef97e9298e396db36f89f648bd2ca51106695e819d68b8cdc.jpg",
+              "type": "photo",
+              "frame": {
+                "x": 50,
+                "y": 50,
+                "z": 1
+              },
+              "caption": "Проверка письменных работ"
+            },
+            {
+              "id": "m-mw7wat319p6t2",
+              "src": "assets/snapshot/8e6744c40d3756f36ab78054fc20f385d3a6fae70d3f6e6a1f10b845608d0a74.jpg",
+              "type": "photo",
+              "frame": {
+                "x": 50,
+                "y": 50,
+                "z": 1
+              },
+              "caption": "Проверка письменных работ "
+            }
+          ],
+          "title": "Практика уроков"
+        },
+        {
+          "id": "album-lager",
+          "text": "Яркие смены, отрядные дела, творческие конкурсы и вечерние огоньки.",
+          "items": [
+            {
+              "id": "m-mw7vka9ghzych",
+              "src": "assets/snapshot/5945d2dceb4953373f7ca8b9674ab20e423612e1a397ec59d740b2706d2c7932.jpg",
+              "type": "photo",
+              "frame": {
+                "x": 84.6,
+                "y": 41.6,
+                "z": 1
+              },
+              "caption": "Детский лагерь «Светлячки»"
+            },
+            {
+              "id": "m-mw7vkbb8ghnbf",
+              "src": "assets/snapshot/2288138f2f5b2786b9054d6694788683c20cff6bca589e903e83cc34fade601f.jpg",
+              "type": "photo",
+              "frame": {
+                "x": 8.5,
+                "y": 35.6,
+                "z": 1
+              },
+              "caption": "Детский лагерь «Светлячки»"
+            },
+            {
+              "id": "m-mw7vkc6mkxu4s",
+              "src": "assets/snapshot/d5a12bc2f32e520c5a484772a907996e18e90a96d253baa188db64df9a7e6088.jpg",
+              "type": "photo",
+              "frame": {
+                "x": 13.5,
+                "y": 34.5,
+                "z": 1
+              },
+              "caption": "Детский лагерь «Светлячки»"
+            },
+            {
+              "id": "m-mw7vkcvlwv0v8",
+              "src": "assets/snapshot/525e8f3f28cbf72de42da5c0485d45de0a2e4989f6a79515f85ff358e5107d7a.jpg",
+              "type": "photo",
+              "frame": {
+                "x": 50,
+                "y": 50,
+                "z": 1
+              },
+              "caption": "ДОЛ «Зеркальный»"
+            },
+            {
+              "id": "m-mw7vke4a8trk7",
+              "src": "assets/snapshot/e47071e2af9ac82ee90cf3a04548e1731876685c14f8351a300aeb3e3c3581c4.jpg",
+              "type": "photo",
+              "frame": {
+                "x": 64.7,
+                "y": 54.7,
+                "z": 1.3
+              },
+              "caption": "ДОЛ «Зеркальный»"
+            },
+            {
+              "id": "m-mw7vkfx1xfaj7",
+              "src": "assets/snapshot/e77b9c40b8b725a2b40c924fa08941cd313c6db7306f46c415fcba5ed17b52c5.jpg",
+              "type": "photo",
+              "frame": {
+                "x": 60.5,
+                "y": 41.4,
+                "z": 1.49
+              },
+              "caption": "ГОЛ «Алые паруса»"
+            },
+            {
+              "id": "m-mw7vkiudt9guf",
+              "src": "assets/snapshot/3289cbc2fe7d6f6e6fb85bc44a15b7e78dc0350a2010344c113de93c43ff2367.jpg",
+              "type": "photo",
+              "frame": {
+                "x": 50,
+                "y": 50,
+                "z": 1
+              },
+              "caption": "ГОЛ «Алые паруса»"
+            },
+            {
+              "id": "m-mw7vkl9b6s7oq",
+              "src": "assets/snapshot/47c25fc115a37d3d297b7973c9657c7e5a60ab4111edb565dadaa837818ceaef.jpg",
+              "type": "photo",
+              "frame": {
+                "x": 78.3,
+                "y": 49.4,
+                "z": 1
+              },
+              "caption": "ГОЛ «Алые паруса»"
+            },
+            {
+              "id": "m-mw7vkn2f0is6q",
+              "src": "assets/snapshot/829b63afe0cd9de36178981db703ce41984a4202c16879c2150df4d2391ed9f7.jpg",
+              "type": "photo",
+              "frame": {
+                "x": 61.8,
+                "y": 52.3,
+                "z": 1.3
+              },
+              "caption": "ГОЛ «Алые паруса»"
+            },
+            {
+              "id": "m-mw7vkq3k4a6b7",
+              "src": "assets/snapshot/52917af5b8878f0736b97d1edddaa8d4111fe70f97a9a8fb0be41f034337b2f3.jpg",
+              "type": "photo",
+              "frame": {
+                "x": 50,
+                "y": 50,
+                "z": 1
+              },
+              "caption": "ГОЛ «Алые паруса»"
+            },
+            {
+              "id": "m-mw7vkrhe8lb63",
+              "src": "assets/snapshot/05cea33e054732d8d466e167c28e2beb00ded2fbb77882e76196086075112c14.jpg",
+              "type": "photo",
+              "frame": {
+                "x": 50,
+                "y": 50,
+                "z": 1
+              },
+              "caption": "ГОЛ «Алые паруса»"
+            },
+            {
+              "id": "m-mw7vkun3nart0",
+              "src": "assets/snapshot/6677cc3da26b8b9c8cf425f7064fa4b186e5f2d790b5637697eaefee32f35655.jpg",
+              "type": "photo",
+              "frame": {
+                "x": 32.4,
+                "y": 39.9,
+                "z": 1
+              },
+              "caption": "ГОЛ «Алые паруса»"
+            },
+            {
+              "id": "m-mw7vkxpzvvmr5",
+              "src": "assets/snapshot/08a847effef8c29ff72ed7f460a335819dac1c9069bc3f0bac7951c0a3786e58.jpg",
+              "type": "photo",
+              "frame": {
+                "x": 50,
+                "y": 50,
+                "z": 1
+              },
+              "caption": "ГОЛ «Алые паруса»"
+            }
+          ],
+          "title": "Лагерная практика"
+        },
+        {
+          "id": "album-mw7wtlqkh5t3t",
+          "text": "",
+          "items": [
+            {
+              "id": "m-mw7wxsn34tf2i",
+              "src": "assets/snapshot/7002067f6430a6e7a27e9e39893bbb2fc3b1cc4c0974d9294000780d31c26b13.jpg",
+              "type": "photo",
+              "frame": {
+                "x": 50,
+                "y": 50,
+                "z": 1
+              },
+              "caption": ""
+            },
+            {
+              "id": "m-mw7wxw9y9bl9b",
+              "src": "assets/snapshot/cd54f93df9137851307457ee2fe456653486ba7c68e3aae30bfbcf3cc675ba8f.jpg",
+              "type": "photo",
+              "frame": {
+                "x": 50,
+                "y": 50,
+                "z": 1
+              },
+              "caption": ""
+            },
+            {
+              "id": "m-mw7wy01nrz1az",
+              "src": "assets/snapshot/f2fb6a27715cf0df79699f24bbd3341a70fe9059ae171e3b07a89ad23fea29bd.jpg",
+              "type": "photo",
+              "frame": {
+                "x": 50,
+                "y": 50,
+                "z": 1
+              },
+              "caption": ""
+            },
+            {
+              "id": "m-mw7wy4u90bifq",
+              "src": "assets/snapshot/c034374007ccadeb9df1706f9e803710d62e4eca25ccd55c565a662ae18497dd.jpg",
+              "type": "photo",
+              "frame": {
+                "x": 50,
+                "y": 50,
+                "z": 1
+              },
+              "caption": ""
+            }
+          ],
+          "title": "Конкурсы "
+        }
+      ],
+      "menuLabel": "Фотографии"
+    },
+    {
+      "bg": "sky",
+      "id": "students",
+      "text": "Дорогие ребята! Здесь вы найдёте то, что поможет учиться с интересом.",
+      "type": "materials",
+      "items": [
+        {
+          "id": "st-books",
+          "link": "assets/snapshot/49b797823ed91a32c2b1d317cc48d1a38380aaea9e3ef30250440f84356e0b18.jpeg",
+          "text": "",
+          "title": "Книги для чтения на каникулах"
+        },
+        {
+          "id": "st-games",
+          "link": "assets/snapshot/9c8583719d2b31b327c8613b6e8ce8f7ea4756743a8779110b6d2472f5642c36.jpeg",
+          "text": "",
+          "title": "Весёлые упражнения для внимания и памяти"
+        },
+        {
+          "id": "st-crafts",
+          "link": "https://infourok.ru/master-klass-pechene-dlya-ptic-6080843.html",
+          "text": "Кормушка и поделки для птиц (подходит для 3-4 класса)",
+          "title": "Мастер-классы по поделкам"
+        },
+        {
+          "id": "st-road",
+          "link": "assets/snapshot/a5256afb6c713a6319d4fe0d70a0eeb27329f0819012f2bdde696a1959fea1c4.jpeg",
+          "text": "Правила для пешехода, пассажира, велосипедиста.",
+          "title": "Памятка «Безопасный путь в школу»"
+        }
+      ],
+      "title": "Ученикам",
+      "remember": "Помните: любознательность это прекрасное качество! Задавайте вопросы, пробуйте и не бойтесь ошибаться, ведь на ошибках мы учимся.",
+      "menuLabel": "Ученикам"
+    },
+    {
+      "bg": "beige",
+      "id": "parents",
+      "text": "Уважаемые родители! Успех ребёнка в школе зависит от партнёрства семьи и учителя. Я всегда на связи и открыта к диалогу.\n\nЗдесь вы найдёте:",
+      "type": "materials",
+      "items": [
+        {
+          "id": "pa-adapt",
+          "link": "assets/snapshot/dd36f3c48da8e2186b0735ea3f680b3c33874e2e0311ac048014a865f6c3d66f.jpeg",
+          "text": "",
+          "title": "Памятки по подготовке к школе и адаптации первоклассника"
+        },
+        {
+          "id": "pa-home",
+          "link": "assets/snapshot/2c8e034415bc6bb354ddc6df3f1948f49eec320023f503cfa2568266d57b9926.jpeg",
+          "text": "Советы опираются на подход ФГОС НОО: самостоятельность, самоконтроль и интерес к учению. ",
+          "title": "Советы, как организовать домашние занятия "
+        },
+        {
+          "id": "pa-develop",
+          "link": "assets/snapshot/a28ddbbc86e6cad263cd984ba514456dcdafa54beb9a1b8376aa889c26294b18.jpeg",
+          "text": "",
+          "title": "Рекомендации по развитию  речи, внимания. "
+        }
+      ],
+      "title": "Родителям",
+      "remember": "Помните: хвалите за старание, а не только за оценку, и интересуйтесь тем, что узнал ребёнок, а не только тем, что получил.",
+      "menuLabel": "Родителям"
+    },
+    {
+      "bg": "navy",
+      "id": "contacts",
+      "vk": "",
+      "text": "Буду рада ответить на ваши вопросы!",
+      "type": "contacts",
+      "email": "shumilova.da2006mail.com@mail.ru",
+      "phone": "+7 (952) 762-21-22",
+      "place": "Санкт-Петербург",
+      "title": "Контакты",
+      "telegram": "@shumilova_daria",
+      "menuLabel": "Контакты"
+    }
+  ],
+  "updatedAt": "2026-11-16T08:19:03.876Z",
+  "knownDefaults": [
+    "btn-contacts",
+    "btn-photos",
+    "card-1",
+    "card-2",
+    "card-3",
+    "about",
+    "education",
+    "edu-nekrasov",
+    "experience",
+    "exp-center",
+    "exp-school",
+    "exp-svetlyachki",
+    "exp-zerkalny",
+    "exp-alye-parusa",
+    "courses",
+    "achievements",
+    "ach-fond21",
+    "scan-fond21",
+    "ach-festival",
+    "scan-festival",
+    "scan-festival-review",
+    "ach-professionaly",
+    "ach-forum",
+    "ach-kms",
+    "ach-gto",
+    "scan-gto-znak",
+    "scan-gto-prikaz",
+    "ach-mnogoborye",
+    "scan-mnogoborye",
+    "ach-skakalka",
+    "scan-skakalka",
+    "photos",
+    "album-podgotovka",
+    "pod-photo-01",
+    "pod-photo-02",
+    "pod-photo-03",
+    "pod-photo-04",
+    "pod-video-01",
+    "pod-video-02",
+    "pod-video-03",
+    "pod-video-04",
+    "pod-video-05",
+    "pod-video-06",
+    "pod-video-07",
+    "pod-video-08",
+    "pod-video-09",
+    "album-lager",
+    "album-uroki",
+    "album-konkursy",
+    "students",
+    "st-books",
+    "st-games",
+    "st-crafts",
+    "st-road",
+    "parents",
+    "pa-adapt",
+    "pa-home",
+    "pa-develop",
+    "contacts",
+    "link-fond21-publication"
+  ]
+}
