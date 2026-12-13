@@ -1342,11 +1342,9 @@
       title: 'SEO и подвал',
       draw: function (v) {
         var seo = state.data.seo = state.data.seo || {};
-        if (typeof seo.ogImage === 'string') seo.ogImage = { src: seo.ogImage, frame: { x: 50, y: 50, z: 1 } };
         v.appendChild(panel('Для поисковиков и мессенджеров', [
           textField(seo, 'title', 'Заголовок вкладки'),
-          textField(seo, 'description', 'Описание сайта', { rows: 3, hint: 'Показывается в поиске, 1 или 2 предложения.' }),
-          imageField(seo, 'ogImage', 'Картинка для ссылки в мессенджерах', 'wide')
+          textField(seo, 'description', 'Описание сайта', { rows: 3, hint: 'Показывается в поиске, 1 или 2 предложения.' })
         ]));
         v.appendChild(panel('Подвал', [textField(state.data, 'footer', 'Текст в подвале', { hint: 'Если пусто, берётся строка над именем.' })]));
       }
