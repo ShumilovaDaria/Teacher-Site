@@ -368,6 +368,7 @@
     meta('meta[name="description"]', seo.description);
     meta('meta[property="og:title"]', seo.title);
     meta('meta[property="og:description"]', seo.description);
+    meta('meta[property="og:image"]', S.safeMediaUrl(seo.ogImage && typeof seo.ogImage === 'object' ? seo.ogImage.src : seo.ogImage));
   }
 
   function render(data, source) {
