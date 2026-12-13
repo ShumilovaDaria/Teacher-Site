@@ -91,11 +91,21 @@
     });
   }
 
-  function fetchDefault() {
-    return fetch(DEFAULT_URL + '?v=' + Date.now(), { cache: 'no-store' }).then(function (r) {
-      if (!r.ok) throw new Error('default.json: ' + r.status);
+  function fetchContentFile(url) {
+    return fetch(url + '?v=' + Date.now(), { cache: 'no-store' }).then(function (r) {
+      if (!r.ok) throw new Error(url + ': ' + r.status);
       return r.json();
     });
+  }
+
+  function fetchDefault() { return fetchContentFile(DEFAULT_URL); }
+
+  function loadSnapshot() {
+    return withTimeout(fetchContentFile('content/snapshot.json'), CFG.timeoutMs || 5000)
+      .then(function (data) {
+        if (!isValidContent(data)) throw new Error('empty snapshot');
+        return { data: data, source: 'snapshot' };
+      });
   }
 
   function fetchSupabase() {
@@ -129,11 +139,12 @@
     global.localStorage.setItem(DEMO_KEY, JSON.stringify(data));
   }
 
-  // Сайт: сначала база (5 с), при ошибке резервная копия content/default.json
+  // Сайт: сначала база, при ошибке опубликованная копия или исходное содержимое.
   function loadContent() {
     var m = mode();
     if (m === 'supabase') {
       return fetchSupabase().then(function (data) { return { data: data, source: 'supabase' }; })
+        .catch(function () { return loadSnapshot(); })
         .catch(function () { return fetchDefault().then(function (data) { return { data: data, source: 'default' }; }); });
     }
     if (m === 'demo') {
