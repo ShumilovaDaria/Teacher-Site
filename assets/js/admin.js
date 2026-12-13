@@ -125,9 +125,16 @@
         return supabaseClient().auth.updateUser({ password: pass }).then(function (r) { if (r.error) throw r.error; });
       },
       load: function () {
-        return supabaseClient().from('site_content').select('data').eq('id', 1).maybeSingle().then(function (r) {
+        var request = supabaseClient().from('site_content').select('data').eq('id', 1).maybeSingle();
+        if (typeof AbortSignal !== 'undefined' && AbortSignal.timeout) {
+          request.abortSignal(AbortSignal.timeout(CFG.timeoutMs || 5000));
+        }
+        return request.then(function (r) {
           if (r.error) throw r.error;
-          return r.data && S.isValidContent(r.data.data) ? r.data.data : null;
+          var data = r.data && r.data.data;
+          if (S.isValidContent(data)) return data;
+          if (!r.data || (data && !Array.isArray(data) && typeof data === 'object' && !Object.keys(data).length)) return null;
+          throw new Error('В базе сохранено содержимое неизвестного формата.');
         });
       },
       save: function (data) {
@@ -155,7 +162,8 @@
           method: opts.method || 'GET',
           headers: { Authorization: 'Bearer ' + state.token, Accept: 'application/vnd.github+json' },
           body: opts.body ? JSON.stringify(opts.body) : undefined,
-          cache: 'no-store'
+          cache: 'no-store',
+          signal: typeof AbortSignal !== 'undefined' && AbortSignal.timeout ? AbortSignal.timeout(60000) : undefined
         }).then(function (r) {
           if (r.status === 401) throw new Error('Токен не подходит');
           if (!r.ok && r.status !== 404) throw new Error('GitHub ответил ошибкой ' + r.status);
@@ -189,27 +197,35 @@
       branch: function () { return encodeURIComponent(CFG.github.branch || 'main'); },
       load: function () {
         return backends.github.api('/contents/content/default.json?ref=' + backends.github.branch()).then(function (f) {
-          if (!f) return null;
-          state.ghSha = f.sha;
+          if (!f || !f.sha || f.encoding !== 'base64') throw new Error('Не удалось прочитать файл содержимого GitHub.');
           var text = decodeURIComponent(escape(atob(f.content.replace(/\n/g, ''))));
           var data = JSON.parse(text);
-          return S.isValidContent(data) ? data : null;
+          if (!S.isValidContent(data)) throw new Error('Файл GitHub содержит данные неизвестного формата.');
+          state.ghSha = f.sha;
+          return data;
         });
       },
       save: function (data) {
         var text = JSON.stringify(data, null, 2) + '\n';
+        var utf8 = unescape(encodeURIComponent(text));
+        if (utf8.length > 1024 * 1024) return Promise.reject(new Error('Файл содержимого превышает 1 МБ.'));
         return backends.github.api('/contents/content/default.json', {
           method: 'PUT',
-          body: { message: 'Обновление содержимого сайта', content: btoa(unescape(encodeURIComponent(text))), sha: state.ghSha, branch: CFG.github.branch || 'main' }
+          body: { message: 'Обновление содержимого сайта', content: btoa(utf8), sha: state.ghSha, branch: CFG.github.branch || 'main' }
         }).then(function (r) { state.ghSha = r.content.sha; });
       },
       upload: function (blob, name) {
+        // GitHub Pages раздаёт загруженные файлы с того же домена, что и админку.
+        if (!/\.(avif|gif|jpe?g|png|webp|bmp|ico|mp4|m4v|mov|webm|ogv|mp3|wav|ogg|m4a|pdf|docx?|pptx?|xlsx?|odt|ods|odp|txt|zip)$/i.test(name)) {
+          return Promise.reject(new Error('Этот формат файла не подходит для публикации на GitHub Pages.'));
+        }
         var path = 'assets/uploads/' + name;
         return blobToBase64(blob).then(function (b64) {
           return backends.github.api('/contents/' + path, {
             method: 'PUT', body: { message: 'Загрузка файла ' + name, content: b64, branch: CFG.github.branch || 'main' }
           });
-        }).then(function () {
+        }).then(function (result) {
+          if (!result) throw new Error('Репозиторий или ветка для загрузки файла недоступны.');
           state.previews[path] = URL.createObjectURL(blob);
           return path;
         });
@@ -1479,7 +1495,7 @@
       ]));
     }
     v.appendChild(panel('Где хранится содержимое', [h('p', { text: {
-      supabase: 'База данных Supabase. Если база недоступна, сайт покажет копию из content/default.json.',
+      supabase: 'База данных Supabase. Если база недоступна, сайт покажет опубликованную резервную копию.',
       github: 'Файл content/default.json в репозитории GitHub. После сохранения сайт обновится примерно через минуту.',
       demo: 'Демо-режим: правки хранятся только в этом браузере. Чтобы правки видели все, подключите базу (README.md).'
     }[MODE] })]));
@@ -1640,8 +1656,8 @@
   }
 
   function save() {
-    if (!state.data) return;
     var btn = $('saveBtn');
+    if (!state.data || btn.disabled) return;
     btn.disabled = true;
     btn.textContent = 'Сохраняю…';
     state.data.updatedAt = new Date().toISOString();
@@ -1666,13 +1682,11 @@
   function openEditor() {
     $('login').hidden = true;
     $('shell').hidden = false;
+    $('saveBtn').disabled = true;
     $('modeLabel').textContent = backend.label;
     $('view').innerHTML = '<p class="muted">Загрузка содержимого…</p>';
-    var defP = S.fetchDefault().catch(function () { return null; });
-    var curP = backend.load().catch(function (e) {
-      toast('Не удалось прочитать базу: ' + (e.message || '') + '. Показана резервная копия.', true);
-      return null;
-    });
+    var defP = S.withTimeout(S.fetchDefault(), CFG.timeoutMs || 5000).catch(function () { return null; });
+    var curP = backend.load();
     return Promise.all([defP, curP]).then(function (r) {
       state.defaults = r[0];
       collectIds(r[0] || {}, []).forEach(function (id) { defaultIds[id] = true; });
@@ -1690,7 +1704,18 @@
       go('hero');
       markDirty();
       if (fromDb) checkMerge(false);
+      $('saveBtn').disabled = false;
       document.documentElement.setAttribute('data-ready', 'admin');
+    }).catch(function (err) {
+      if (MODE === 'demo') throw err;
+      state.data = null;
+      $('menu').textContent = '';
+      $('viewTitle').textContent = 'Содержимое недоступно';
+      $('view').replaceChildren(
+        h('p', { className: 'muted', text: 'Не удалось загрузить содержимое. Сохранение доступно после успешной загрузки.' }),
+        h('button', { type: 'button', className: 'btn', text: 'Повторить загрузку', onclick: openEditor })
+      );
+      document.documentElement.setAttribute('data-ready', 'admin-unavailable');
     });
   }
 

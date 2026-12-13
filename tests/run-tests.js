@@ -44,6 +44,7 @@ function parseUpload(type, body) {
 function mockSupabase(opts = {}) {
   const db = {
     content: opts.content === undefined ? clone(DEFAULT) : opts.content,
+    contentReadError: opts.contentReadError,
     users: [
       { id: '11111111-1111-1111-1111-111111111111', email: 'teacher@test.ru', password: 'secret-pass', admin: true },
       { id: '22222222-2222-2222-2222-222222222222', email: 'parent@test.ru', password: 'secret-pass', admin: false }
@@ -77,6 +78,7 @@ function mockSupabase(opts = {}) {
 
     if (p === '/rest/v1/site_content' && method === 'GET') {
       db.publicReads.push(req.headers());
+      if (db.contentReadError) return json(route, 503, { message: 'unavailable' });
       return json(route, 200, db.content ? [{ data: db.content }] : []);
     }
     if (p === '/rest/v1/site_content' && (method === 'POST' || method === 'PATCH')) {
@@ -350,6 +352,73 @@ test('База недоступна: показывается резервная
   const src = await openSite(page);
   assert(src === 'default', 'источник: ' + src);
   assert((await page.textContent('h1')).includes('Шумилова'), 'нет содержимого');
+  await context.close();
+});
+
+test('База недоступна: опубликованный снимок с локальным фото, после восстановления снова база', async (b) => {
+  const { page, context, db } = await newPage(b, { contentReadError: true });
+  const snapshot = clone(DEFAULT);
+  snapshot.hero.kicker = 'Из опубликованной копии';
+  snapshot.hero.photo.src = 'assets/snapshot/example.jpg';
+  await context.route(/\/content\/snapshot\.json(?:\?|$)/, route => route.fulfill({ json: snapshot }));
+  await context.route('**/assets/snapshot/example.jpg', route => route.fulfill({
+    path: path.join(ROOT, 'assets/img/profile/darya.jpg')
+  }));
+  assert(await openSite(page) === 'snapshot', 'сайт не использовал снимок');
+  assert((await page.textContent('.hero-kicker')) === snapshot.hero.kicker, 'не показан текст снимка');
+  await page.waitForFunction(() => document.querySelector('.portrait .circle img')?.naturalWidth > 0);
+  assert((await page.getAttribute('.portrait .circle img', 'src')) === snapshot.hero.photo.src, 'фото не из снимка');
+  db.contentReadError = false;
+  assert(await openSite(page) === 'supabase', 'сайт не вернулся к базе');
+  await context.close();
+});
+
+test('Админка после сбоя чтения базы блокирует запись до успешной повторной загрузки', async (b) => {
+  const { page, context, db } = await newPage(b, { contentReadError: true });
+  db.content.hero.kicker = 'Актуальный текст из базы';
+  await login(page);
+  await page.waitForSelector('html[data-ready="admin-unavailable"]');
+  assert(await page.isDisabled('#saveBtn'), 'кнопка сохранения доступна при сбое');
+  await page.keyboard.press('Control+s');
+  db.contentReadError = false;
+  await page.getByRole('button', { name: 'Повторить загрузку' }).click();
+  await page.waitForSelector('html[data-ready="admin"]');
+  assert(await page.isEnabled('#saveBtn'), 'сохранение не восстановилось');
+  assert(await page.locator('input').evaluateAll((inputs) => inputs.some((input) => input.value === 'Актуальный текст из базы')), 'загружена неактуальная копия');
+  assert(db.saves === 0, 'во время сбоя произошла запись');
+  await context.close();
+});
+
+test('Режим GitHub: админка восстанавливает чтение и сохраняет содержимое с текущим SHA', async (b) => {
+  const config = "window.SITE_CONFIG = { github: { owner: 'teacher', repo: 'site', branch: 'main' } };";
+  const { page, context } = await newPage(b, { config });
+  const content = clone(DEFAULT);
+  let available = false;
+  let saved;
+  await context.route('https://api.github.com/repos/teacher/site**', async route => {
+    const req = route.request();
+    const pathname = new URL(req.url()).pathname;
+    if (pathname === '/repos/teacher/site') return route.fulfill({ json: { permissions: { push: true } } });
+    if (req.method() === 'GET') {
+      if (!available) return route.fulfill({ status: 404 });
+      return route.fulfill({ json: { encoding: 'base64', sha: 'original-sha', content: Buffer.from(JSON.stringify(content)).toString('base64') } });
+    }
+    saved = req.postDataJSON();
+    return route.fulfill({ json: { content: { sha: 'updated-sha' } } });
+  });
+  await page.goto(BASE + '/admin.html');
+  await page.locator('#loginToken').fill('test-token');
+  await page.locator('#loginBtn').click();
+  await page.waitForSelector('html[data-ready="admin-unavailable"]');
+  assert(await page.isDisabled('#saveBtn'), 'непрочитанный файл можно перезаписать');
+  available = true;
+  await page.getByRole('button', { name: 'Повторить загрузку' }).click();
+  await page.waitForSelector('html[data-ready="admin"]');
+  await page.getByText('Строка над именем', { exact: true }).locator('..').locator('input').fill('Из GitHub');
+  await page.locator('#saveBtn').click();
+  await page.getByText('Сохранено. Сайт обновится примерно через минуту.', { exact: true }).waitFor();
+  assert(saved.branch === 'main' && saved.sha === 'original-sha', 'изменён файл без правильной версии');
+  assert(JSON.parse(Buffer.from(saved.content, 'base64')).hero.kicker === 'Из GitHub', 'правка не отправлена');
   await context.close();
 });
 

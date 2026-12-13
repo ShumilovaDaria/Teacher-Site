@@ -4,8 +4,9 @@
   "description": "Сайт учителя начальных классов: статические файлы, админка, тесты",
   "scripts": {
     "start": "node tests/serve.js 8080",
-    "test": "node tests/run-tests.js",
-    "version": "node tests/bump-version.js"
+    "test": "node --test tests/snapshot.test.js && node tests/run-tests.js",
+    "version": "node tests/bump-version.js",
+    "snapshot": "node scripts/snapshot.js"
   },
   "devDependencies": {
     "playwright": "^1.50.0"
