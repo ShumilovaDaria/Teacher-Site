@@ -994,6 +994,24 @@
             }
           ],
           "title": "Конкурсы "
+        },
+        {
+          "title": "Новый альбом",
+          "text": "",
+          "items": [
+            {
+              "id": "m-mxqekv1h60w6p",
+              "type": "photo",
+              "src": "assets/uploads/mxqekt6b-ujfd-file.jpg",
+              "frame": {
+                "x": 50,
+                "y": 50,
+                "z": 1
+              },
+              "caption": ""
+            }
+          ],
+          "id": "album-mxqeklp3st13v"
         }
       ],
       "menuLabel": "Фотографии"
@@ -1076,7 +1094,7 @@
       "menuLabel": "Контакты"
     }
   ],
-  "updatedAt": "2026-12-16T17:18:56.965Z",
+  "updatedAt": "2026-12-16T17:27:26.898Z",
   "knownDefaults": [
     "btn-contacts",
     "btn-photos",
