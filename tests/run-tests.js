@@ -904,6 +904,104 @@ test('Цвета текста и деталей, цвет текста блок�
   await context.close();
 });
 
+test('Достижения: PDF и фото загружаются, сохраняются и открываются', async (b) => {
+  const config = "window.SITE_CONFIG = { github: { owner: 'teacher', repo: 'site', branch: 'main' } };";
+  const { page, context } = await newPage(b, { config });
+  let content = clone(DEFAULT);
+  const findItem = () => content.sections.find(s => s.id === 'achievements').items.find(i => i.id === 'ach-mnogoborye');
+  const oldScans = clone(findItem().scans);
+  const files = new Map();
+  await context.route(/^https:\/\/api\.github\.com\/repos\/teacher\/site(?:\/|$)/, async route => {
+    const req = route.request();
+    const pathname = new URL(req.url()).pathname;
+    const headers = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': '*' };
+    if (req.method() === 'OPTIONS') return route.fulfill({ status: 204, headers });
+    if (pathname === '/repos/teacher/site') return route.fulfill({ headers, json: { permissions: { push: true } } });
+    if (req.method() === 'GET') return route.fulfill({ headers, json: {
+      encoding: 'base64', sha: 'test-sha', content: Buffer.from(JSON.stringify(content)).toString('base64')
+    } });
+    const bytes = Buffer.from(req.postDataJSON().content, 'base64');
+    if (pathname.endsWith('/content/default.json')) content = JSON.parse(bytes.toString());
+    else files.set(pathname.split('/contents/')[1], bytes);
+    return route.fulfill({ headers, json: { content: { sha: 'updated-sha' } } });
+  });
+  await context.route(BASE + '/assets/uploads/*', route => {
+    const src = new URL(route.request().url()).pathname.slice(1);
+    return route.fulfill({ body: files.get(src), contentType: src.endsWith('.pdf') ? 'application/pdf' : 'image/jpeg' });
+  });
+  await page.goto(BASE + '/admin.html');
+  await page.locator('#loginToken').fill('test-token');
+  await page.locator('#loginBtn').click();
+  await page.waitForSelector('html[data-ready="admin"]');
+  await menu(page, 'Достижения');
+  await page.click('.item-title:text-is("III место в многоборье")');
+  const field = page.locator('.field:has(> span:text-is("Сканы дипломов и грамот"))');
+  const upload = async paths => {
+    const [chooser] = await Promise.all([page.waitForEvent('filechooser'), field.getByRole('button', { name: /Добавить фото или PDF/ }).click()]);
+    assert((await chooser.element().getAttribute('accept')).includes('application/pdf'), 'PDF не доступен в выборе файла');
+    await chooser.setFiles(paths);
+  };
+  await upload({ name: 'fake.pdf', mimeType: 'application/pdf', buffer: Buffer.from('not a PDF') });
+  await page.getByText('Файл не является PDF', { exact: true }).waitFor();
+  await upload({ name: 'scan.txt', mimeType: 'text/plain', buffer: Buffer.from('text file') });
+  await page.getByText(/Нужен файл фото/).waitFor();
+  assert(files.size === 0, 'неподдерживаемые файлы отправлены в GitHub');
+
+  let pdfText = '%PDF-1.4\n';
+  const offsets = [0];
+  [
+    '<< /Type /Catalog /Pages 2 0 R >>',
+    '<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
+    '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] >>'
+  ].forEach((value, i) => {
+    offsets.push(pdfText.length);
+    pdfText += `${i + 1} 0 obj\n${value}\nendobj\n`;
+  });
+  const xref = pdfText.length;
+  pdfText += 'xref\n0 4\n0000000000 65535 f \n' +
+    offsets.slice(1).map(offset => `${String(offset).padStart(10, '0')} 00000 n \n`).join('') +
+    `trailer\n<< /Size 4 /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF\n`;
+  const pdf = Buffer.from(pdfText);
+  await upload([{ name: 'diploma.PDF', mimeType: 'application/octet-stream', buffer: pdf },
+    { name: 'scan.jpg', mimeType: 'image/jpeg', buffer: fs.readFileSync(path.join(ROOT, 'assets/img/profile/darya.jpg')) }]);
+  await page.waitForFunction(() => {
+    const toast = document.querySelector('#toast');
+    return !toast.hidden && !toast.textContent.startsWith('Нужен файл фото') &&
+      (toast.classList.contains('err') || toast.textContent.includes('Загружено: 2'));
+  });
+  const message = await page.locator('#toast').textContent();
+  assert(message.includes('Загружено: 2'), message);
+  const pdfCard = field.locator('.media-card').filter({ has: page.getByRole('link', { name: 'Открыть PDF' }) });
+  assert((await pdfCard.getByRole('link').getAttribute('href')).startsWith('blob:'), 'нет ссылки на локальное превью PDF');
+  assert(await pdfCard.getByRole('button', { name: 'Кадр', exact: true }).count() === 0, 'предложено кадрировать PDF');
+  await pdfCard.getByRole('button', { name: 'Скрыть', exact: true }).click();
+  await pdfCard.getByRole('button', { name: 'Показать', exact: true }).click();
+  await page.locator('#saveBtn').click();
+  await page.getByText(/Сохранено\. Сайт обновится/).waitFor();
+  const scans = findItem().scans;
+  assert(JSON.stringify(scans.slice(0, oldScans.length)) === JSON.stringify(oldScans), 'старые сканы изменились');
+  const [document, photo] = scans.slice(-2);
+  assert(document.type === 'pdf' && files.get(document.src).equals(pdf), 'PDF не сохранён');
+  assert(photo.type === 'photo' && files.has(photo.src), 'фото не сохранено');
+
+  await context.route(/\/content\/default\.json(\?|$)/, route => route.fulfill({ json: content }));
+  const site = await context.newPage();
+  await openSite(site);
+  const card = site.locator('.ach').filter({ has: site.getByRole('heading', { name: 'III место в многоборье' }) });
+  await card.getByRole('button', { name: /Документы/ }).click();
+  await site.locator('.lightbox.open img').waitFor();
+  await site.keyboard.press('ArrowLeft');
+  await site.keyboard.press('ArrowLeft');
+  const link = site.locator('.lightbox.open').getByRole('link', { name: 'Открыть PDF' });
+  assert(await link.getAttribute('href') === document.src && await link.getAttribute('target') === '_blank', 'PDF не открывается в новой вкладке');
+  const response = await site.evaluate(async src => {
+    const r = await fetch(src);
+    return [r.status, r.headers.get('content-type'), await r.text()];
+  }, document.src);
+  assert(response[0] === 200 && response[1] === 'application/pdf' && response[2] === pdf.toString(), 'PDF не отдаётся как файл');
+  await context.close();
+});
+
 test('Достижения: ссылки на материалы', async (b) => {
   const { page, context, db } = await newPage(b);
   await loginOk(page);

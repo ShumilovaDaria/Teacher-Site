@@ -353,6 +353,18 @@
     return backend.upload(file, fileName(file.name, ext));
   }
 
+  function uploadPdf(file) {
+    if (file.size > MAX_VIDEO_MB * 1024 * 1024) return Promise.reject(new Error('PDF больше ' + MAX_VIDEO_MB + ' МБ'));
+    var pdf = file.slice(0, file.size, 'application/pdf');
+    return pdf.slice(0, 5).text().then(function (header) {
+      if (header !== '%PDF-') throw new Error('Файл не является PDF');
+      return backend.upload(pdf, fileName(file.name, 'pdf')).then(function (url) {
+        state.previews[url] = state.previews[url] || URL.createObjectURL(pdf);
+        return url;
+      });
+    });
+  }
+
   function pickFiles(accept, multiple, cb) {
     var input = h('input', { type: 'file', accept: accept, className: 'file-input', multiple: multiple || null });
     input.addEventListener('change', function () {
@@ -1024,7 +1036,7 @@
     document.addEventListener('pointercancel', onUp);
   }
 
-  // Набор фото (и видео): сетка миниатюр
+  // Сетка файлов для альбома или сканов достижения.
   function mediaField(arr, opts) {
     var wrap = h('div', { className: 'field' }, [h('span', { text: opts.label })]);
     var grid = h('div', { className: 'media-grid' });
@@ -1036,14 +1048,18 @@
       arr.forEach(function (m, i) {
         if (!m.id) m.id = S.uid('m');
         var isVideo = m.type === 'video';
+        var isPdf = m.type === 'pdf';
         var thumb = h('div', { className: 'thumb ' + opts.shape });
-        thumb.appendChild(frameImg(m, isVideo) || h('span', { className: 'empty', text: 'Нет файла' }));
+        var pdfUrl = isPdf && previewSrc(m.src);
+        thumb.appendChild((isPdf
+          ? pdfUrl && h('a', { className: 'empty', href: pdfUrl, target: '_blank', rel: 'noopener noreferrer', text: 'Открыть PDF' })
+          : frameImg(m, isVideo)) || h('span', { className: 'empty', text: 'Нет файла' }));
         if (isVideo) thumb.appendChild(h('span', { className: 'kind', text: 'видео' }));
         var card = h('div', { className: 'media-card' + (m.hidden ? ' is-hidden' : '') }, [
           thumb,
           h('div', { className: 'tools' }, [
-            grip(arr, i, '.media-card', (isVideo ? 'видео ' : 'фото ') + (i + 1), function () { draw(); }),
-            h('button', { type: 'button', className: 'icon-btn', text: 'Кадр', title: 'Настроить кадр', onclick: function () {
+            grip(arr, i, '.media-card', (isPdf ? 'PDF ' : isVideo ? 'видео ' : 'фото ') + (i + 1), function () { draw(); }),
+            !isPdf && h('button', { type: 'button', className: 'icon-btn', text: 'Кадр', title: 'Настроить кадр', onclick: function () {
               openCrop(m, opts.shape, isVideo, function (f) { m.frame = f; markDirty(); draw(); });
             } }),
             h('button', { type: 'button', className: 'icon-btn', text: m.hidden ? 'Показать' : 'Скрыть', onclick: function () { m.hidden = !m.hidden; markDirty(); draw(); } }),
@@ -1070,16 +1086,20 @@
     }
     draw();
     var accept = opts.allowVideo ? 'image/*,video/mp4,video/quicktime,video/webm' : 'image/*';
+    if (opts.allowPdf) accept += ',.pdf,application/pdf';
     wrap.appendChild(h('div', { className: 'inline' }, [
-      h('button', { type: 'button', className: 'btn small', text: opts.allowVideo ? '+ Добавить фото или видео' : '+ Добавить скан или фото', onclick: function () {
+      h('button', { type: 'button', className: 'btn small', text: opts.allowVideo ? '+ Добавить фото или видео' : '+ Добавить фото или PDF', onclick: function () {
         pickFiles(accept, true, function (files) {
           var done = 0;
           busy.textContent = 'Загрузка 0 из ' + files.length + '…';
           files.reduce(function (p, file) {
             return p.then(function () {
               var isVideo = /^video\//.test(file.type) || /\.(mp4|mov|webm|m4v)$/i.test(file.name);
-              if (isVideo && !opts.allowVideo) throw new Error('Здесь можно загрузить только фото');
-              var job = isVideo ? uploadVideo(file).then(function (r) {
+              var isPdf = opts.allowPdf && (/\.pdf$/i.test(file.name) || file.type === 'application/pdf');
+              if (!isPdf && isVideo && !opts.allowVideo) throw new Error('Здесь можно загрузить только фото или PDF');
+              var job = isPdf ? uploadPdf(file).then(function (url) {
+                arr.push({ id: S.uid('m'), type: 'pdf', src: url });
+              }) : isVideo ? uploadVideo(file).then(function (r) {
                 arr.push({ id: S.uid('m'), type: 'video', src: r.src, poster: r.poster, frame: { x: 50, y: 50, z: 1 }, caption: '' });
               }) : uploadPhoto(file).then(function (url) {
                 arr.push({ id: S.uid('m'), type: 'photo', src: url, frame: { x: 50, y: 50, z: 1 }, caption: '' });
@@ -1226,7 +1246,7 @@
             }
           })]));
           if (!Array.isArray(it.scans)) it.scans = [];
-          b.appendChild(mediaField(it.scans, { label: 'Сканы дипломов и грамот', shape: 'wide', allowVideo: false, captions: false }));
+          b.appendChild(mediaField(it.scans, { label: 'Сканы дипломов и грамот', shape: 'wide', allowPdf: true, captions: false }));
           b.appendChild(boxColorField(it, 'bg', 'Цвет этой карточки', cardHex(sec), 'Как у остальных карточек'));
           b.appendChild(h('p', { className: 'muted', text: 'Не публикуйте документы с персональными данными других людей (например, списки награждённых).' }));
         }

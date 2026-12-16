@@ -128,10 +128,10 @@
       var allCats = S.lines(sec.categories);
       return head(sec, S.paragraphs(sec.text)) + chips + '<div class="ach-grid">' + items.map(function (it) {
         var scans = visible(it.scans).filter(function (s) { return S.safeMediaUrl(s.src); });
-        var key = ctx.addGallery(scans.map(function (s) { return { type: 'photo', src: s.src, caption: it.title }; }));
+        var key = ctx.addGallery(scans.map(function (s) { return { type: s.type === 'pdf' ? 'pdf' : 'photo', src: s.src, caption: it.title }; }));
         var ci = allCats.indexOf(it.category);
         var cover = scans.length ? '<button type="button" class="cover" data-open="' + key + '" data-index="0" aria-label="Открыть документ: ' + esc(it.title) + '">' +
-          img(scans[0], it.title) + '</button>' : '<div class="cover cover-plain"></div>';
+          (scans[0].type === 'pdf' ? 'PDF' : img(scans[0], it.title)) + '</button>' : '<div class="cover cover-plain"></div>';
         return '<article ' + box('card ach', it.bg || sec.cardBg) + ' data-category="' + esc(it.category || '') + '">' + cover + '<div class="ach-body">' +
           (has(it.category) ? '<span class="tag t' + (ci < 0 ? 0 : ci % 3) + '">' + esc(it.category) + '</span>' : '') +
           '<h3>' + esc(it.title) + '</h3>' + (has(it.org) ? '<div class="org">' + esc(it.org) + '</div>' : '') +
@@ -292,6 +292,8 @@
     if (it.type === 'video') {
       var poster = S.safeMediaUrl(it.poster);
       html = '<video controls playsinline preload="auto" src="' + esc(src) + '"' + (poster ? ' poster="' + esc(poster) + '"' : '') + '></video>';
+    } else if (it.type === 'pdf') {
+      html = '<a class="lb-pdf" href="' + esc(src) + '" target="_blank" rel="noopener noreferrer">Открыть PDF</a>';
     } else {
       html = '<img src="' + esc(src) + '" alt="' + esc(it.caption || '') + '">';
     }
