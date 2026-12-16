@@ -969,6 +969,28 @@
                 "z": 1
               },
               "caption": ""
+            },
+            {
+              "id": "m-mxqe8bbvqx17a",
+              "type": "photo",
+              "src": "assets/uploads/mxqe84lg-090n-file.jpg",
+              "frame": {
+                "x": 50,
+                "y": 50,
+                "z": 1
+              },
+              "caption": ""
+            },
+            {
+              "id": "m-mxqe95pvqpzgk",
+              "type": "photo",
+              "src": "assets/uploads/mxqe942c-bs8g-file.jpg",
+              "frame": {
+                "x": 50,
+                "y": 50,
+                "z": 1
+              },
+              "caption": ""
             }
           ],
           "title": "Конкурсы "
@@ -1054,7 +1076,7 @@
       "menuLabel": "Контакты"
     }
   ],
-  "updatedAt": "2026-12-16T17:13:33.161Z",
+  "updatedAt": "2026-12-16T17:18:36.264Z",
   "knownDefaults": [
     "btn-contacts",
     "btn-photos",
