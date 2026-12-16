@@ -381,9 +381,9 @@
         },
         {
           "category": "Профессиональные",
-          "title": "",
+          "title": "тевс",
           "org": "",
-          "text": "",
+          "text": "рар",
           "scans": [
             {
               "id": "m-mxqcip5pep9cg",
@@ -1027,7 +1027,7 @@
       "menuLabel": "Контакты"
     }
   ],
-  "updatedAt": "2026-12-16T16:29:46.324Z",
+  "updatedAt": "2026-12-16T16:30:27.409Z",
   "knownDefaults": [
     "btn-contacts",
     "btn-photos",
