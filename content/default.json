@@ -378,6 +378,21 @@
           ],
           "title": "Рекордсменка параллели по прыжкам через скакалку",
           "category": "Спортивные"
+        },
+        {
+          "category": "Профессиональные",
+          "title": "",
+          "org": "",
+          "text": "",
+          "scans": [
+            {
+              "id": "m-mxqcip5pep9cg",
+              "type": "pdf",
+              "src": "assets/uploads/mxqcilzl-9qsy-file.pdf"
+            }
+          ],
+          "id": "ach-mxqci2gim84xl",
+          "links": []
         }
       ],
       "title": "Достижения",
@@ -1012,7 +1027,7 @@
       "menuLabel": "Контакты"
     }
   ],
-  "updatedAt": "2026-11-16T08:19:03.876Z",
+  "updatedAt": "2026-12-16T16:29:46.324Z",
   "knownDefaults": [
     "btn-contacts",
     "btn-photos",
@@ -1073,6 +1088,49 @@
     "pa-home",
     "pa-develop",
     "contacts",
-    "link-fond21-publication"
+    "link-fond21-publication",
+    "m-mw8587ujnldka",
+    "m-mw7s7d6dlz65g",
+    "m-mw7s6208s0yk0",
+    "m-mw7s63hdkv321",
+    "m-mw7s64oiwbnab",
+    "m-mw7s94lusmwiy",
+    "m-mw7s95fhtsuwz",
+    "lnk-mw7sdww13o9x8",
+    "m-mwizr1t8za51c",
+    "m-mw7sdoaq9r343",
+    "m-mw7ts4bxo23z4",
+    "m-mwdx976u1xsnk",
+    "m-mw7wleihn1dnz",
+    "m-mw7vyeyjysf6t",
+    "m-mw7wlgi73doys",
+    "m-mw7w1mp6s37va",
+    "m-mw7vydhqh9gpp",
+    "m-mw7w1vcibo7z8",
+    "m-mw7w1tb9qj0gs",
+    "m-mw7w1ykdhjzty",
+    "m-mw7wllcyj3g1y",
+    "m-mw7wlcxu5fklp",
+    "m-mw7w1p14q6gnl",
+    "m-mw7w1q83kw57e",
+    "m-mw7wat319p6t2",
+    "m-mw7vka9ghzych",
+    "m-mw7vkbb8ghnbf",
+    "m-mw7vkc6mkxu4s",
+    "m-mw7vkcvlwv0v8",
+    "m-mw7vke4a8trk7",
+    "m-mw7vkfx1xfaj7",
+    "m-mw7vkiudt9guf",
+    "m-mw7vkl9b6s7oq",
+    "m-mw7vkn2f0is6q",
+    "m-mw7vkq3k4a6b7",
+    "m-mw7vkrhe8lb63",
+    "m-mw7vkun3nart0",
+    "m-mw7vkxpzvvmr5",
+    "album-mw7wtlqkh5t3t",
+    "m-mw7wxsn34tf2i",
+    "m-mw7wxw9y9bl9b",
+    "m-mw7wy01nrz1az",
+    "m-mw7wy4u90bifq"
   ]
 }
